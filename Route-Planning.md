@@ -14,8 +14,8 @@ Attempt to mark a character as public for a time, given its secret access code i
 ## Websocket Server
 
 
-Receives payloads in the following format:
-
+### Pose Detection
+Client message:
 ```js
 {
   "type": "pose",
@@ -28,11 +28,28 @@ Receives payloads in the following format:
 }
 ```
 
-And returns
-
+Server response message:
 ```js
 {
   "poseMatch": boolean,
   "base64EncodedImage": string // edited image with background removed, resized, moved, etc.
+},
+```
+
+### Audio Cleanup
+Client message:
+```js
+{
+  "type": "audio",
+  "data": {
+    "base64EncodedAudio": string
+  }
+}
+```
+
+Server response message:
+```js
+{
+  "base64EncodedAudio": string // edited audio, trimmed, noise reduced, etc.
 },
 ```
